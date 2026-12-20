@@ -506,7 +506,9 @@ describe("sentDmWebhookSignatureHeaderPresence", () => {
 
         "x-sentdm-signature": "sha256=abc",
 
-        "x-sentdm-timestamp": "1",
+        "x-webhook-signature": "v1,abc",
+
+        "x-webhook-timestamp": "1",
 
       },
 
@@ -518,7 +520,11 @@ describe("sentDmWebhookSignatureHeaderPresence", () => {
 
     assert.equal(p["x-sentdm-signature"], true);
 
-    assert.equal(p["x-sentdm-timestamp"], true);
+    assert.equal(p["x-webhook-signature"], true);
+
+    assert.equal(p["x-webhook-timestamp"], true);
+
+    assert.equal(p["x-webhook-id"], false);
 
     assert.equal(p["x-sentdm-secret"], false);
 
